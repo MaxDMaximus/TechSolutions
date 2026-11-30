@@ -1,5 +1,4 @@
 <?php
-
 require "inc/verif-admin.php";
 include "inc/infos.php";
 ?>
@@ -51,7 +50,7 @@ include "inc/infos.php";
       </p>
     </form>
 
-    <p><a href="utilisateurs.php">Retour à la liste des comptes</a></p>
+    <p><a href="utilisateurs.php" class="buttonconnect">Retour à la liste des comptes</a></p>
 
     <?php include "inc/pied.php"; ?>
   </body>
