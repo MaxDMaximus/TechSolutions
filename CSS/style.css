@@ -73,7 +73,7 @@ th{
     color: white;
 }
 
-table:not(.tablenav){
+table:not(.tablenav):not(.tableactu){
     border: 2px solid #b9b0b0;
     background-color: white;
     border-collapse: collapse;
@@ -81,7 +81,7 @@ table:not(.tablenav){
     text-align: center;
 }
 
-td:not(.tdconnexion):not(.tddeconnexion):not(.tdmenulogo):not(.tdmenugauche){
+td:not(.tdconnexion):not(.tddeconnexion):not(.tdmenulogo):not(.tdmenugauche):not(.tdactu){
     border: 2px solid #b9b0b0;
     background-color: white;
     border-collapse: collapse;
@@ -124,4 +124,43 @@ td:not(.tdconnexion):not(.tddeconnexion):not(.tdmenulogo):not(.tdmenugauche){
 
 .logodeconnexion{
     width: 20%
+}
+
+.tableactu{
+    margin-left: auto; 
+    margin-right: auto;
+    width: 65%;
+}
+
+.tractu{
+    margin-left: auto; 
+    margin-right: auto;
+
+}
+
+.tdactu{
+    margin-left: auto; 
+    margin-right: auto;
+    border: 5px solid #123c63;
+}
+
+.h2actu{
+   margin: 0 0 50px;
+   text-align: center;
+}
+
+.actuimg{
+    display: block;
+    margin: 0 auto;
+    margin: 0 auto 50px;
+}
+
+.pactu{
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.aactu{
+    font-style: none;
+
 }
