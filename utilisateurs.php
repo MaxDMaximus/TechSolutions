@@ -38,7 +38,7 @@ $utilisateurs = $requete->fetchAll();
         <td><?php echo $u["service"]; ?></td>
         <td><?php echo $u["role"]; ?></td>
          <td>
-          <form action="supprimer.php" method="post">
+          <form action="supprimer.php" method="post" onsubmit="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?');">
             <input type="hidden" name="id" value="<?php echo $u["id"]; ?>">
             <button type="submit" class="bouton-supprimer">Supprimer</button>
           </form>
@@ -51,4 +51,4 @@ $utilisateurs = $requete->fetchAll();
 
         <?php include "inc/pied.php"; ?>
     </body>
-</html>    
+</html>  
