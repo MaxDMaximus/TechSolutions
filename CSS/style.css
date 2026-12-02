@@ -139,11 +139,17 @@ td:not(.tdconnexion):not(.tddeconnexion):not(.tdmenulogo):not(.tdmenugauche):not
     padding: 10px 20px;
     margin-left: 20px;
     border: none;
+    border-radius: 15px;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
 .bouton-supprimer {
-  background-color: #b03a2e;
-  padding: 5px 12px;
+    background-color: #b03a2e;
+    padding: 5px 12px;
+    border-radius: 15px;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
 .logodeconnexion{
@@ -184,7 +190,15 @@ td:not(.tdconnexion):not(.tddeconnexion):not(.tdmenulogo):not(.tdmenugauche):not
     text-align: center;
 }
 
-.aactu{
-    font-style: none;
-
+.boutonactu{
+    display: table;
+    margin: 0 auto;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 12px 24px;
+    background-color: #e67e22;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 15px;
 }

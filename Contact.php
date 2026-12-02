@@ -38,8 +38,16 @@
                 <input class="champcontact" type="text" id="nom" name="nom" maxlength="100" required>
             </p>
             <p>
+                <label style="margin-left: 50px;" for="nom">Prénom</label><br>
+                <input class="champcontact" type="text" id="prenom" name="prenom" maxlength="100" required>
+            </p>
+            <p>
                 <label style="margin-left: 50px;" for="email">Adresse e-mail</label><br>
                 <input class="champcontact" type="email" id="email" name="email" maxlength="100" required>
+            </p>
+            <p>
+                <label style="margin-left: 50px;" for="email">Numéro de téléphone (optionnel)</label><br>
+                <input class="champcontact" type="email" id="tel" name="tel" maxlength="100">
             </p>
             <p>
                 <label style="margin-left: 50px;" for="sujet">Sujet</label><br>
