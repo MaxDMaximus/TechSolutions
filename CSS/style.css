@@ -111,6 +111,14 @@ td:not(.tdconnexion):not(.tddeconnexion):not(.tdmenulogo):not(.tdmenugauche):not
     
 }
 
+.formulaireactu{
+    background-color: white;
+    border: 2px solid #c5ccd3;
+    padding-top: 10px 20px;
+    max-width: 700px;
+    margin-left: 20px;
+    
+}
 .champconnexion{
     width: 300px;
     border: 2px solid #c5ccd3;
@@ -125,7 +133,14 @@ td:not(.tdconnexion):not(.tddeconnexion):not(.tdmenulogo):not(.tdmenugauche):not
     margin-left: 50px;
 }
 
-.messagecontact{
+.champactu{
+    width: 300px;
+    border: 2px solid #c5ccd3;
+    padding: 8px;
+    margin-left: 50px;
+}
+
+.message{
     width: 550px;
     border: 2px solid #c5ccd3;
     padding: 8px;

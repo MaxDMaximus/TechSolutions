@@ -51,4 +51,4 @@ $utilisateurs = $requete->fetchAll();
 
         <?php include "inc/pied.php"; ?>
     </body>
-</html>  
+</html>

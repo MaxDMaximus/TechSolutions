@@ -55,7 +55,7 @@
             </p>
             <p>
                 <label style="margin-left: 50px;" for="message">Message</label><br>
-                <textarea class="messagecontact" id="message" name="message" rows="10" required></textarea>
+                <textarea class="message" id="message" name="message" rows="10" required></textarea>
             </p>
             <p>
                 <button class="buttonconnect" type="submit">Envoyer le message</button>

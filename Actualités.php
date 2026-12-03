@@ -1,11 +1,20 @@
-<?php include "inc/infos.php"; ?>
+<?php
+
+require "inc/verif-admin.php";
+include "inc/infos.php";
+require "inc/bdd.php";
+
+$requete = $pdo->query("SELECT id, titre, images, resume, lien FROM actualites ORDER BY id");
+$actualites = $requete->fetchAll();
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
     <head>
         <meta charset="UTF-8">
         <title>Accueil</title>
         <link rel="stylesheet" href="CSS/style.css">
-        <link rel="icon" type="images/TechSolutions.png" href="Images/TechSolutions.png">
+        <link rel="icon" type="image/png" href="Images/TechSolutions.png">
     </head>
 
     <body class="bodyactu">
@@ -15,27 +24,17 @@
         <h1>Nos actualités</h1>
 
         <table class="tableactu">
-            <tr class="tractu">
-                <td class="tdactu">
-                    <h2 class="h2actu">Mistral lève 3 Md€ pour placer l’IA souveraine et ouverte à la pointe de la technologie</h2>
-                    <img class="actuimg" src="images/Actu1.webp" alt="Image actu 1">
-                    <p class="pactu">Mistral AI annonce une levée de fonds de 3 milliards d’euros, menée notamment par Samsung Electronics, portant sa valorisation à plus de 21 milliards d’euros. L’entreprise veut accélérer le développement de ses modèles d’IA de pointe et renforcer ses infrastructures de calcul.</p>
-                    <a href="https://mistral.ai/fr/news/mistral-makes-sovereign-open-weight-ai-to-frontier/" class="boutonactu">Lire l'article</a>
-                </td>
-            </tr>
+            <?php foreach ($actualites as $actualite) { ?>
+                <tr class="tractu">
+                    <td class="tdactu">
+                        <h2 class="h2actu"><?php echo htmlspecialchars($actualite["titre"], ENT_QUOTES, "UTF-8"); ?></h2>
+                        <img class="actuimg" src="<?php echo htmlspecialchars($actualite["images"], ENT_QUOTES, "UTF-8"); ?>" alt="<?php echo htmlspecialchars($actualite["titre"], ENT_QUOTES, "UTF-8"); ?>">
+                        <p class="pactu"><?php echo htmlspecialchars($actualite["resume"], ENT_QUOTES, "UTF-8"); ?></p>
+                        <a href="<?php echo htmlspecialchars($actualite["lien"], ENT_QUOTES, "UTF-8"); ?>" class="boutonactu">Lire l'article</a>
+                    </td>
+                </tr>
+            <?php } ?>
         </table>
-
-
-
-
-
-
-
-
-
-
-
-
 
         <?php include "inc/pied.php"; ?>
     </body>

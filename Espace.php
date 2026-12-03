@@ -22,6 +22,7 @@ include "inc/infos.php";
     <p>Rôle : <?php echo $_SESSION["role"]; ?></p>
     <?php if ($_SESSION["role"] == "admin") { ?>
       <a href="utilisateurs.php" class="buttonconnect">Gérer les utilisateurs</a>
+      <a href="Actus.php" class="buttonconnect">Gérer les actualités</a>
     <?php } ?>
     <?php include "inc/pied.php"; ?>
   </body>
