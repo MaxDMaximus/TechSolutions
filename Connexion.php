@@ -18,7 +18,7 @@ if (isset($_SESSION["id"])) {
 
         <?php include "inc/menu.php"; ?>
         
-        <h1>Espace salariés</h1>
+        <h1>Mon espace</h1>
 
         <h2 class="slogan">Connectez-vous avec vos identifiants</h2>
         

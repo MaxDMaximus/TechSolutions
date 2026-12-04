@@ -1,5 +1,6 @@
 <?php
 require "inc/verif-admin.php";
+include "inc/infos.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: Actus.php");

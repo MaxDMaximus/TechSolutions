@@ -28,7 +28,7 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `utilisateurs` (
-  `id` int(11) NOT NULL,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   `identifiant` varchar(30) NOT NULL,
   `mot_de_passe` varchar(255) NOT NULL,
   `prenom` varchar(50) NOT NULL,
@@ -55,13 +55,12 @@ INSERT INTO `utilisateurs` (`id`, `identifiant`, `mot_de_passe`, `prenom`, `nom`
 -- Structure de la table `actualites`
 --
 
-CREATE TABLE `actualites` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `titre` varchar(255) NOT NULL,
-  `images` BLOB NOT NULL,
-  `resume` text NOT NULL,
-  `lien` text NOT NULL,
-  PRIMARY KEY (`id`)
+CREATE TABLE utilisateurs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  titre VARCHAR(150) NOT NULL ,
+  images BLOB NOT NULL,
+  resume TEXT NOT NULL,
+  lien TEXT NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --

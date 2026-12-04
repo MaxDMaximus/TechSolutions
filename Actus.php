@@ -1,6 +1,14 @@
 <?php
 require "inc/verif-admin.php";
 include "inc/infos.php";
+require "inc/bdd.php";
+
+if (!isset($_SESSION["csrf_token"])) {
+  $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+}
+
+$requete = $pdo->query("SELECT id, titre FROM actualites ORDER BY id DESC");
+$actualites = $requete->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -38,6 +46,33 @@ include "inc/infos.php";
         <button class="buttonconnect" style="margin-left: 50px;" type="submit">Créer l'article</button>
       </p>
     </form>
+
+    <h2 id="suppression">Supprimer une actualité</h2>
+    <?php if (isset($_GET["supprime"]) && $_GET["supprime"] === "1") { ?>
+      <p>L'actualité a bien été supprimée.</p>
+    <?php } ?>
+    <?php if (count($actualites) === 0) { ?>
+      <p>Aucune actualité à supprimer.</p>
+    <?php } else { ?>
+      <table>
+        <tr>
+          <th>Titre</th>
+          <th>Action</th>
+        </tr>
+        <?php foreach ($actualites as $actualite) { ?>
+          <tr>
+            <td><?php echo htmlspecialchars($actualite["titre"], ENT_QUOTES, "UTF-8"); ?></td>
+            <td>
+              <form action="Supprimeractu.php" method="post" onsubmit="return confirm('Voulez-vous vraiment supprimer cette actualité ?');">
+                <input type="hidden" name="id" value="<?php echo (int) $actualite["id"]; ?>">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, "UTF-8"); ?>">
+                <button type="submit" class="bouton-supprimer">Supprimer</button>
+              </form>
+            </td>
+          </tr>
+        <?php } ?>
+      </table>
+    <?php } ?>
 
     <p><a href="Actualités.php" class="buttonconnect">Retour aux actualités</a></p>
 

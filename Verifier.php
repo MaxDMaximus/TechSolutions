@@ -36,7 +36,7 @@ if ($utilisateur && password_verify($motdepasse, $utilisateur["mot_de_passe"])) 
   <body>
     <?php include "inc/menu.php"; ?>
 
-    <h1>Espace salariés</h1>
+    <h1>Mon espace</h1>
     <h2 class="erreur">Identifiant ou mot de passe incorrect.</h2>
     <a href="connexion.php" class="buttonconnect">Réessayer</a>
 
