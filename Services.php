@@ -27,6 +27,12 @@ $tva = 20;
         <h2>Nos formules</h2>
         <table>
             <tr>
+                <th>Formule</th>
+                <th>Ce qui est compris</th>
+                <th>Tarif HT</th>
+                <th>Tarif TTC</th>
+            </tr>
+            <tr>
                 <th>Essentiel</th>
                 <td>Intervention à la demande, prix de l'heure</td>
                 <td><?php echo $essentiel; ?> euros</td>
