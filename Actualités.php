@@ -1,6 +1,4 @@
 <?php
-
-require "inc/verif-admin.php";
 include "inc/infos.php";
 require "inc/bdd.php";
 

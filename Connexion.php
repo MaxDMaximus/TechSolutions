@@ -23,8 +23,11 @@ if (isset($_SESSION["id"])) {
         <h2 class="slogan">Connectez-vous avec vos identifiants</h2>
         
         <form class="formulaire" action="verifier.php" method="post">
+            <?php if (isset($_GET["inscription"]) && $_GET["inscription"] === "ok") { ?>
+                <p>Votre compte client a été créé. Vous pouvez maintenant vous connecter.</p>
+            <?php } ?>
             <p>
-                <label style="margin-left: 20px;" for="identifiant">Identifiant</label><br>
+                <label style="margin-left: 20px;" for="identifiant">Identifiant ou e-mail</label><br>
                 <input class="champconnexion" type="text" id="identifiant" name="identifiant" required>
             </p>
             <p>
@@ -35,6 +38,7 @@ if (isset($_SESSION["id"])) {
                 <button class="buttonconnect" type="submit">Se connecter</button>
             </p>
         </form>
+        <p style="margin-left: 20px;">Pas encore de compte ? Inscrivez vous :<a href=Inscriptionclient.php>ici</a></p>
         <p><a href="index.php" class="buttonconnect">Revenir à la page d'accueil</a></p>
 
 
