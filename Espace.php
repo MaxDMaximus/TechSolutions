@@ -22,7 +22,7 @@ include "inc/infos.php";
     <?php } ?>
 
     <?php if ($_SESSION["role"] === "client") { ?>
-      <p>Compte : Client</p>
+   
     <?php } else { ?>
       <p>Service : <?php echo htmlspecialchars($_SESSION["service"], ENT_QUOTES, "UTF-8"); ?></p>
       <p>Rôle : <?php echo htmlspecialchars($_SESSION["role"], ENT_QUOTES, "UTF-8"); ?></p>
