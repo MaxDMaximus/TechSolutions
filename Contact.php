@@ -1,4 +1,36 @@
-<?php include "inc/infos.php"; ?>
+<?php
+include "inc/infos.php";
+
+$contactStatus = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nom = isset($_POST['nom']) && is_string($_POST['nom']) ? trim($_POST['nom']) : '';
+    $prenom = isset($_POST['prenom']) && is_string($_POST['prenom']) ? trim($_POST['prenom']) : '';
+    $email = isset($_POST['email']) && is_string($_POST['email']) ? trim($_POST['email']) : '';
+    $telephoneContact = isset($_POST['tel']) && is_string($_POST['tel']) ? trim($_POST['tel']) : '';
+    $sujet = isset($_POST['sujet']) && is_string($_POST['sujet']) ? trim($_POST['sujet']) : '';
+    $message = isset($_POST['message']) && is_string($_POST['message']) ? trim($_POST['message']) : '';
+
+    if ($nom === '' || $prenom === '' || $sujet === '' || $message === '' ||
+        filter_var($email, FILTER_VALIDATE_EMAIL) === false ||
+        preg_match('/[\r\n]/', $email)) {
+        $contactStatus = 'Veuillez remplir tous les champs obligatoires avec des informations valides.';
+    } else {
+        $corps = "Nom : $nom\nPrénom : $prenom\nAdresse e-mail : $email\n";
+        $corps .= "Téléphone : $telephoneContact\nSujet : $sujet\n\n$message";
+        $entetes = "From: contact@techsolutions.fr\r\n";
+        $entetes .= "Reply-To: $email\r\n";
+        $entetes .= "Content-Type: text/plain; charset=UTF-8";
+
+        if (mail('contact@techsolutions.fr', 'Message depuis le formulaire de contact', $corps, $entetes)) {
+            $contactStatus = 'Votre message a bien été envoyé.';
+        } else {
+            error_log('Le formulaire de contact n’a pas pu envoyer le courriel.');
+            $contactStatus = 'L’envoi du message a échoué. Veuillez réessayer plus tard.';
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -32,13 +64,16 @@
         </table>
 
         <h2>Envoyez-nous un message !</h2>
-       <form class="formulairecontact">
+       <?php if ($contactStatus !== ''): ?>
+            <p role="status"><?php echo htmlspecialchars($contactStatus, ENT_QUOTES, 'UTF-8'); ?></p>
+        <?php endif; ?>
+       <form class="formulairecontact" method="post">
             <p>
                 <label style="margin-left: 50px;" for="nom">Nom</label><br>
                 <input class="champcontact" type="text" id="nom" name="nom" maxlength="100" required>
             </p>
             <p>
-                <label style="margin-left: 50px;" for="nom">Prénom</label><br>
+                <label style="margin-left: 50px;" for="prenom">Prénom</label><br>
                 <input class="champcontact" type="text" id="prenom" name="prenom" maxlength="100" required>
             </p>
             <p>
@@ -46,8 +81,8 @@
                 <input class="champcontact" type="email" id="email" name="email" maxlength="100" required>
             </p>
             <p>
-                <label style="margin-left: 50px;" for="email">Numéro de téléphone (optionnel)</label><br>
-                <input class="champcontact" type="email" id="tel" name="tel" maxlength="100">
+                <label style="margin-left: 50px;" for="tel">Numéro de téléphone (optionnel)</label><br>
+                <input class="champcontact" type="tel" id="tel" name="tel" maxlength="100">
             </p>
             <p>
                 <label style="margin-left: 50px;" for="sujet">Sujet</label><br>
