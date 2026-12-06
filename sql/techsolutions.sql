@@ -65,12 +65,6 @@ CREATE TABLE `clients` (
   `telephone` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Déchargement des données de la table `clients`
---
-
-INSERT INTO `clients` (`id`, `mot_de_passe`, `prenom`, `nom`, `mail`, `telephone`) VALUES
-(1, '$2y$12$LKTshbzXyPR8abquQDErye9SlbQWW22.PkRLw.zDBvwIUqE7f5Ode', 'Max', 'Max', 'max@gmail.com', '0606060606');
 
 -- --------------------------------------------------------
 
