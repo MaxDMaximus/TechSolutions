@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </p>
             <p>
                 <label style="margin-left: 50px;" for="tel">Numéro de téléphone (optionnel)</label><br>
-                <input class="champcontact" type="tel" id="tel" name="tel" maxlength="100">
+                <input class="champcontact" type="tel" id="tel" name="tel" maxlength="10" pattern="[0-9]{10}">
             </p>
             <p>
                 <label style="margin-left: 50px;" for="sujet">Sujet</label><br>

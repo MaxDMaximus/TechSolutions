@@ -11,7 +11,7 @@ if ($id == $_SESSION["id"]) {
     $requete->execute([$id]);
 
     // Retour à la liste, qui s'affiche sans le compte supprimé
-    header("Location: utilisateurs.php");
+    header("Location: Utilisateur.php");
     exit;
 }
 ?>

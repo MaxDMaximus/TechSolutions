@@ -50,7 +50,7 @@ include "inc/infos.php";
       </p>
     </form>
 
-    <p><a href="utilisateurs.php" class="buttonconnect">Retour à la liste des comptes</a></p>
+    <p><a href="Utilisateur.php" class="buttonconnect">Retour à la liste des comptes</a></p>
 
     <?php include "inc/pied.php"; ?>
   </body>

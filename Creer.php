@@ -32,7 +32,7 @@ if (!$existant) {
     $empreinte = password_hash($motdepasse, PASSWORD_DEFAULT);
     $requete = $pdo->prepare("INSERT INTO utilisateurs (identifiant, mot_de_passe, prenom, nom, service, role) VALUES (?, ?, ?, ?, ?, ?)");
     $requete->execute([$identifiant, $empreinte, $prenom, $nom, $service, $role]);
-    header("Location: utilisateurs.php");
+    header("Location: Utilisateur.php");
     exit;
 }
 ?>

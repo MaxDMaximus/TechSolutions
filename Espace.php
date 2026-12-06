@@ -27,10 +27,11 @@ include "inc/infos.php";
       <p>Service : <?php echo htmlspecialchars($_SESSION["service"], ENT_QUOTES, "UTF-8"); ?></p>
       <p>Rôle : <?php echo htmlspecialchars($_SESSION["role"], ENT_QUOTES, "UTF-8"); ?></p>
     <?php } ?>
-    <p><a href="Modifiercompte.php" class="buttonconnect">Modifier mes informations</a></p>
-    <?php if ($_SESSION["role"] == "admin") { ?>
-      <a href="utilisateurs.php" class="buttonconnect">Gérer les utilisateurs</a>
+    <p><a href="Modifiercompte.php" class="buttonconnect">Modifier mes informations</a>
+      <a href="Utilisateur.php" class="buttonconnect">Gérer les utilisateurs</a>
       <a href="Actus.php" class="buttonconnect">Gérer les actualités</a>
+    </p>
+    <?php if ($_SESSION["role"] == "admin") { ?>
     <?php } ?>
     <?php include "inc/pied.php"; ?>
   </body>
